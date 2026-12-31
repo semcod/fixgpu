@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-31
+
 ### Added
 - JSON Schemas for all report documents, `fixgpu.api.load_schema` and typed structures in `fixgpu.documents`.
 
