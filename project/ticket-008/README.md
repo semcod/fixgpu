@@ -1,7 +1,8 @@
 # Ticket 008: Document GPU memory and verify fixgpu 0.3.0 with JSON examples
 
 - **ID**: ticket-008
-- **Owner**: agent:codex
+- **Issue**: PLF-44452
+- **Owner**: agent:claude (idle takeover from agent:codex, who wrote the content)
 - **Status**: IN_PROGRESS
 - **Workflow state**: VALIDATION
 - **Created**: 2026-12-31
@@ -10,8 +11,8 @@
 
 Document [memory ownership](../../docs/information/gpu-memory.md) for PLF-44452.
 Record [release evidence](../../docs/analysis/fixgpu-030.md) for PLF-44444
-and supply synthetic API and CLI examples for PLF-44454. Keep the receipt
-binding gap visible. Leave all runtime and test code intact.
+and supply synthetic API and CLI examples for PLF-44454. Name the receipt
+binding gap of 0.3.0 and its later fix. Leave all runtime and test code intact.
 
 ## Acceptance criteria
 
@@ -24,3 +25,6 @@ binding gap visible. Leave all runtime and test code intact.
 `SESSION_EXECUTION_AUTHORIZATION` from the 2026-12-31 user request covers
 local verification, documentation and test data only. No publication,
 runtime changes, automatic import, issue updates or formal acceptance.
+
+On 2026-12-31 the user approved the publication of this branch. The
+independent Validator decides on the merge.

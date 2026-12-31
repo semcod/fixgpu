@@ -106,5 +106,6 @@ and live transport integration remain unverified.
 ## Next checks
 
 Use the [memory guide](../information/gpu-memory.md) for attribution.
-Keep receipt binding open until a verifier checks the report bytes against
-a signed digest and rejects a substituted file.
+The receipt gap applies to 0.3.0. After that release, ticket-009 added a
+second receipt that seals the SHA-256 of the report, and
+`python -m fixgpu.receipt check` rejects a substituted file.

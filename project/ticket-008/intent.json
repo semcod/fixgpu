@@ -26,7 +26,7 @@
   "integrationTicket": null,
   "delivery": {
     "targetBranch": "main",
-    "acceptedBaseSha": "20f23dd05ad6ad2bd4d9aedd64f54455dea102a5",
+    "acceptedBaseSha": "115d0832e3b7267c586edf28b3cf16bfe236c769",
     "outcome": "Users can check the 0.3.0 release and replay synthetic examples with explicit memory attribution.",
     "nonGoals": [
       "Keep all code and scripts unchanged.",
