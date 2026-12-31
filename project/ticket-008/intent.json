@@ -1,0 +1,102 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-008",
+  "summary": "Document GPU memory and verify fixgpu 0.3.0 with JSON examples",
+  "workstream": "integration",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P2",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-008/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "docs/README.md",
+    "docs/analysis/fixgpu-030.md",
+    "docs/examples/fixgpu-030/**",
+    "docs/information/gpu-memory.md"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "targetBranch": "main",
+    "acceptedBaseSha": "20f23dd05ad6ad2bd4d9aedd64f54455dea102a5",
+    "outcome": "Users can check the 0.3.0 release and replay synthetic examples with explicit memory attribution.",
+    "nonGoals": [
+      "Keep all code and scripts unchanged.",
+      "Leave publication, issue sync and receipt binding outside this change."
+    ],
+    "complexity": "L",
+    "estimatedMinutes": 20,
+    "budgets": {
+      "maxImplementationFiles": 14,
+      "maxAffectedComponents": 2,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "runtimeDependencies": [],
+    "architecture": {
+      "status": "accepted",
+      "decision": "Keep the release analysis and small static JSON samples together under docs. Link the memory guide from the documentation index.",
+      "components": [
+        {
+          "name": "documentation",
+          "paths": [
+            "docs/README.md",
+            "docs/information/gpu-memory.md",
+            "docs/analysis/fixgpu-030.md"
+          ]
+        },
+        {
+          "name": "examples",
+          "paths": [
+            "docs/examples/fixgpu-030/**"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "rollback": "Revert this documentation and example change.",
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      }
+    },
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "python -m pip install --no-cache-dir --index-url https://pypi.org/simple fixgpu",
+          "fixgpu --version",
+          "python -m fixgpu --version",
+          "python -m pip check",
+          "python -m pytest -q tests"
+        ],
+        "evidence": "Run installation checks inside a new environment. See docs/analysis/fixgpu-030.md for release evidence and wheel test results."
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "git diff --check",
+          "./project/governance-check.sh --base origin/main"
+        ],
+        "evidence": "Cross-check the guide against referenced API definitions and the worked example."
+      },
+      {
+        "criterion": "AC-03",
+        "commands": [
+          "cd docs/examples/fixgpu-030 && sha256sum --check SHA256SUMS"
+        ],
+        "evidence": "Check schema validation, API review, CLI parity and a one-byte alteration as recorded in docs/analysis/fixgpu-030.md."
+      }
+    ]
+  }
+}

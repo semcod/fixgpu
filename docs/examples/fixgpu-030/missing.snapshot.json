@@ -1,0 +1,33 @@
+{
+  "schema": "fixgpu.snapshot/v1-draft",
+  "observed_utc": "2026-01-01T12:00:05+00:00",
+  "status": "OBSERVATION_ONLY",
+  "source_status": {
+    "nvidia": "UNKNOWN_TOOL_UNAVAILABLE",
+    "drm": "OBSERVED"
+  },
+  "devices": [
+    {
+      "source": "linux-drm",
+      "local_id": "card0",
+      "pci_address": null,
+      "vendor": "0x0000",
+      "device": "0x0000",
+      "vram_total_bytes": null,
+      "vram_used_bytes": null,
+      "busy_percent": null,
+      "temperature_c": null,
+      "power_w": null
+    }
+  ],
+  "device_rows_may_overlap": true,
+  "backend_tools": {},
+  "render_access": {
+    "visible": 0,
+    "read_write_permitted": 0,
+    "status": "UNKNOWN_NO_VISIBLE_RENDER_NODE"
+  },
+  "cpu_psi_some_avg10": null,
+  "authority": false,
+  "production_gate": "HOLD"
+}

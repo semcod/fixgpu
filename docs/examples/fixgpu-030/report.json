@@ -1,0 +1,159 @@
+{
+  "schema": "fixgpu.observation/v1-draft",
+  "status": "OBSERVATION_ONLY",
+  "samples": [
+    {
+      "schema": "fixgpu.snapshot/v1-draft",
+      "observed_utc": "2026-01-01T12:00:00+00:00",
+      "status": "OBSERVATION_ONLY",
+      "source_status": {
+        "nvidia": "OBSERVED",
+        "drm": "OBSERVED"
+      },
+      "devices": [
+        {
+          "source": "nvidia-smi",
+          "local_id": "0",
+          "pci_address": "0000:03:00.0",
+          "model": "Example GPU",
+          "driver": "example",
+          "vram_total_bytes": 8589934592,
+          "vram_used_bytes": 8053063680,
+          "busy_percent": 95.0,
+          "temperature_c": null,
+          "power_w": null
+        },
+        {
+          "source": "linux-drm",
+          "local_id": "card0",
+          "pci_address": "0000:03:00.0",
+          "vendor": "0x0000",
+          "device": "0x0000",
+          "vram_total_bytes": 8589934592,
+          "vram_used_bytes": 8053063680,
+          "busy_percent": 95,
+          "temperature_c": null,
+          "power_w": null
+        }
+      ],
+      "device_rows_may_overlap": true,
+      "backend_tools": {},
+      "render_access": {
+        "visible": 0,
+        "read_write_permitted": 0,
+        "status": "UNKNOWN_NO_VISIBLE_RENDER_NODE"
+      },
+      "cpu_psi_some_avg10": null,
+      "authority": false,
+      "production_gate": "HOLD",
+      "review": {
+        "schema": "fixgpu.review/v1-draft",
+        "findings": [
+          {
+            "code": "HIGH_VRAM_OCCUPANCY",
+            "source": "nvidia-smi",
+            "local_id": "0",
+            "classification": "SIGNAL_NOT_CAUSE"
+          },
+          {
+            "code": "GPU_BUSY",
+            "source": "nvidia-smi",
+            "local_id": "0",
+            "classification": "SIGNAL_NOT_CAUSE"
+          },
+          {
+            "code": "HIGH_VRAM_OCCUPANCY",
+            "source": "linux-drm",
+            "local_id": "card0",
+            "classification": "SIGNAL_NOT_CAUSE"
+          },
+          {
+            "code": "GPU_BUSY",
+            "source": "linux-drm",
+            "local_id": "card0",
+            "classification": "SIGNAL_NOT_CAUSE"
+          }
+        ],
+        "no_automatic_action": true,
+        "qualification": "NOT_RUN",
+        "authority": false
+      }
+    },
+    {
+      "schema": "fixgpu.snapshot/v1-draft",
+      "observed_utc": "2026-01-01T12:00:05+00:00",
+      "status": "OBSERVATION_ONLY",
+      "source_status": {
+        "nvidia": "UNKNOWN_TOOL_UNAVAILABLE",
+        "drm": "OBSERVED"
+      },
+      "devices": [
+        {
+          "source": "linux-drm",
+          "local_id": "card0",
+          "pci_address": null,
+          "vendor": "0x0000",
+          "device": "0x0000",
+          "vram_total_bytes": null,
+          "vram_used_bytes": null,
+          "busy_percent": null,
+          "temperature_c": null,
+          "power_w": null
+        }
+      ],
+      "device_rows_may_overlap": true,
+      "backend_tools": {},
+      "render_access": {
+        "visible": 0,
+        "read_write_permitted": 0,
+        "status": "UNKNOWN_NO_VISIBLE_RENDER_NODE"
+      },
+      "cpu_psi_some_avg10": null,
+      "authority": false,
+      "production_gate": "HOLD",
+      "review": {
+        "schema": "fixgpu.review/v1-draft",
+        "findings": [],
+        "no_automatic_action": true,
+        "qualification": "NOT_RUN",
+        "authority": false
+      }
+    },
+    {
+      "schema": "fixgpu.snapshot/v1-draft",
+      "observed_utc": "2026-01-01T12:00:10+00:00",
+      "status": "OBSERVATION_ONLY",
+      "source_status": {
+        "nvidia": "UNKNOWN_READ_FAILED",
+        "drm": "UNKNOWN_NO_VISIBLE_DRM"
+      },
+      "devices": [],
+      "device_rows_may_overlap": true,
+      "backend_tools": {},
+      "render_access": {
+        "visible": 0,
+        "read_write_permitted": 0,
+        "status": "UNKNOWN_NO_VISIBLE_RENDER_NODE"
+      },
+      "cpu_psi_some_avg10": null,
+      "authority": false,
+      "production_gate": "HOLD",
+      "review": {
+        "schema": "fixgpu.review/v1-draft",
+        "findings": [
+          {
+            "code": "NO_GPU_OBSERVATION",
+            "classification": "UNKNOWN"
+          }
+        ],
+        "no_automatic_action": true,
+        "qualification": "NOT_RUN",
+        "authority": false
+      }
+    }
+  ],
+  "execution_authority": false,
+  "production_gate": "HOLD",
+  "causality": "UNKNOWN",
+  "note": "No GPU load or changes introduced. Values are observations, not proof of speedup or compatibility."
+}

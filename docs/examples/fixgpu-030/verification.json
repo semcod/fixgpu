@@ -1,0 +1,150 @@
+{
+  "version": "0.3.0",
+  "tag": "v0.3.0",
+  "revision": "1e1108efb5eb8d3963f7ef97122d85ace9f41a42",
+  "checked_utc": "2026-12-31T09:50:51.324764+00:00",
+  "pypi": {
+    "url": "https://pypi.org/pypi/fixgpu/0.3.0/json",
+    "files": [
+      {
+        "filename": "fixgpu-0.3.0-py3-none-any.whl",
+        "time": "2026-12-31T09:47:18.433747Z",
+        "sha256": "f17fc9aab658449795a42e98d3c3b5bd909e1feb6e1112e3abe64fa27f393a39",
+        "yanked": false
+      },
+      {
+        "filename": "fixgpu-0.3.0.tar.gz",
+        "time": "2026-12-31T09:47:19.420082Z",
+        "sha256": "b179aed9a9ad62fd53717c53868eaa569361d31f8875d5395b65f94d3b2a2c58",
+        "yanked": false
+      }
+    ],
+    "matches_local_files": true,
+    "wheel_record_entries": 18,
+    "package_files_matching_tag_in_both_archives": 13
+  },
+  "clean_install": {
+    "request": "pip install fixgpu",
+    "index": "https://pypi.org/simple",
+    "no_cache": true,
+    "isolated": true,
+    "clean_before": true,
+    "python": "3.13.12",
+    "dist": "0.3.0",
+    "pip_version": "25.3",
+    "pip_check": "No broken requirements found.",
+    "cli": "fixgpu 0.3.0",
+    "module": "fixgpu 0.3.0"
+  },
+  "installed_wheel_tests": {
+    "wheel_sha256": "f17fc9aab658449795a42e98d3c3b5bd909e1feb6e1112e3abe64fa27f393a39",
+    "interpreter": "3.13.12",
+    "pytest": "9.2.0",
+    "imports_from_wheel": true,
+    "tests_revision": "1e1108efb5eb8d3963f7ef97122d85ace9f41a42",
+    "suite": {
+      "tests": 47,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    }
+  },
+  "offline_replay": {
+    "interpreters": [
+      "3.9.25",
+      "3.10.20",
+      "3.11.15",
+      "3.12.13",
+      "3.13.12",
+      "3.14.4"
+    ],
+    "samples_per_interpreter": 15,
+    "prior_linux_samples": 15,
+    "sources_per_sample": 2,
+    "unique_pci_addresses_per_sample": 1,
+    "sources_reporting_vram_used": [
+      "nvidia-smi"
+    ]
+  },
+  "synthetic": {
+    "cases": [
+      {
+        "case": "overlap",
+        "device_rows": 2,
+        "finding_codes": [
+          "HIGH_VRAM_OCCUPANCY",
+          "GPU_BUSY",
+          "HIGH_VRAM_OCCUPANCY",
+          "GPU_BUSY"
+        ]
+      },
+      {
+        "case": "missing",
+        "device_rows": 1,
+        "finding_codes": []
+      },
+      {
+        "case": "unavailable",
+        "device_rows": 0,
+        "finding_codes": [
+          "NO_GPU_OBSERVATION"
+        ]
+      }
+    ],
+    "cli_stdout": {
+      "schema": "fixgpu.observation/v1-draft",
+      "sample_count": 3,
+      "status": "OBSERVATION_ONLY"
+    },
+    "cli_sample_order": [
+      "overlap",
+      "missing",
+      "unavailable"
+    ],
+    "schemas": "Draft 2020-12",
+    "valid_documents": 8,
+    "timeout_and_malformed_csv_status": "UNKNOWN_READ_FAILED",
+    "change": {
+      "pointer": "/samples/0/devices/0/busy_percent",
+      "before": 95,
+      "after": 96,
+      "bytes_changed": 1,
+      "valid_schema": true,
+      "review_still_matches": true,
+      "hash_matches_original": false
+    },
+    "offline_replay": {
+      "version": "0.4.1",
+      "operations": [
+        "wrap",
+        "jsonl",
+        "json"
+      ],
+      "recovered_unchanged_json_values": [
+        "changed-report.json",
+        "missing.review.json",
+        "missing.snapshot.json",
+        "overlap.review.json",
+        "overlap.snapshot.json",
+        "report.json",
+        "unavailable.review.json",
+        "unavailable.snapshot.json"
+      ],
+      "cli_exact_match": true
+    }
+  },
+  "receipt_test": {
+    "tool": "CoTutorial 0.13.0",
+    "prior_run": "2026-12-31T09:29:58Z",
+    "separate_from_examples": true,
+    "report_digest_present_in_receipt": false,
+    "original": {
+      "signature_verified": true,
+      "matches_separate_status_file": true
+    },
+    "one_trailing_space": {
+      "signature_verified": true,
+      "matches_separate_status_file": false
+    }
+  }
+}
