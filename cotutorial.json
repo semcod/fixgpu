@@ -1,0 +1,30 @@
+{
+  "schema": "cotutorial.tutorial/v1",
+  "id": "fixgpu-observation",
+  "generator": "fixgpu",
+  "title": "FixGPU read-only measurement",
+  "summary": "Local GPU observation only",
+  "steps": [
+    {
+      "id": "sample",
+      "title": "Read GPU metrics",
+      "actor": "machine",
+      "kind": "read",
+      "depends_on": [],
+      "requires_grant": false,
+      "description": "No GPU load or changes.",
+      "probe": {
+        "type": "shell",
+        "command": "python3 -B -m fixgpu --out gpu-report.json",
+        "expect": {
+          "exit": 0,
+          "stdout_contains": "fixgpu.observation/v1-draft"
+        }
+      },
+      "actions": [],
+      "bang_links": [],
+      "bang_commands": [],
+      "status": "pending"
+    }
+  ]
+}

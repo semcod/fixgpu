@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.coverage
+.env
+/.worktrees/
+/.subactor/
+# local observations
+gpu-report.json
+receipt.json
+receipt-verify.json
+run-status.json
+return-*.zip
