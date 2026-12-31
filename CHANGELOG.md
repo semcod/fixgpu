@@ -2,7 +2,13 @@
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-31
+
+### Added
+- `start.sh` seals the SHA-256 of the report in a second CoTutorial receipt, and `python -m fixgpu.receipt check` tells whether a report and a receipt belong together.
+
 ### Docs
+- Guide to GPU memory next to RAM and swap, with example snapshots and reports.
 - README installs from PyPI.
 
 ## [0.3.0] - 2026-12-31
