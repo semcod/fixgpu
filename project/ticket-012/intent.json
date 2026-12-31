@@ -1,0 +1,74 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-012",
+  "summary": "Compare CPU and GPU on matched requests",
+  "workstream": "integration",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P2",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-012/**",
+    "docs/README.md",
+    "docs/analysis/cpu-gpu.md",
+    "docs/examples/cpu-gpu/**"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "targetBranch": "main",
+    "acceptedBaseSha": "234267a39ad49b6737091e49855396e368e957f1",
+    "outcome": "Readers see measured CPU and GPU results for one model, with their limits, and can repeat them.",
+    "complexity": "S",
+    "estimatedMinutes": 30,
+    "budgets": {
+      "maxImplementationFiles": 4,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "runtimeDependencies": [],
+    "nonGoals": [
+      "No benchmark feature in the fixgpu package.",
+      "No advice on hardware."
+    ],
+    "architecture": {
+      "status": "accepted",
+      "decision": "Keep the script and the raw data next to the analysis under docs.",
+      "components": [
+        {
+          "name": "documentation",
+          "paths": [
+            "docs/README.md",
+            "docs/analysis/cpu-gpu.md",
+            "docs/examples/cpu-gpu/**"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "rollback": "Revert the change.",
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      }
+    },
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "python docs/examples/cpu-gpu/benchmark.py LLAMA_SERVER MODEL.gguf OUT.json"
+        ],
+        "evidence": "docs/examples/cpu-gpu/qwen3-4b.json"
+      }
+    ]
+  }
+}
