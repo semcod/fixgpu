@@ -1,0 +1,92 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-009",
+  "summary": "Add contract fixtures and bind the report to the CoTutorial receipt",
+  "workstream": "application",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P2",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-009/**",
+    "fixgpu/receipt.py",
+    "start.sh",
+    "tests/test_contract.py",
+    "tests/fixtures/**"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "targetBranch": "main",
+    "acceptedBaseSha": "20f23dd05ad6ad2bd4d9aedd64f54455dea102a5",
+    "outcome": "A CoTutorial receipt belongs to one exact report, and consumers have fixed outputs to test against.",
+    "complexity": "M",
+    "estimatedMinutes": 30,
+    "budgets": {
+      "maxImplementationFiles": 5,
+      "maxAffectedComponents": 2,
+      "maxPublicInterfaceChanges": 2,
+      "maxRuntimeDependencies": 0
+    },
+    "runtimeDependencies": [],
+    "nonGoals": [
+      "No documentation; ticket-008 owns docs.",
+      "No change to the report format or the collectors."
+    ],
+    "architecture": {
+      "status": "accepted",
+      "decision": "Seal the report with a second read-only CoTutorial plan that contains its SHA-256; the receipt stores the hash of that plan.",
+      "components": [
+        {
+          "name": "receipt",
+          "paths": [
+            "fixgpu/receipt.py",
+            "start.sh"
+          ]
+        },
+        {
+          "name": "contract-tests",
+          "paths": [
+            "tests/test_contract.py",
+            "tests/fixtures/**"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [
+        "python -m fixgpu.receipt seal|check",
+        "The ZIP from start.sh also contains the seal plan, its receipt and its verification."
+      ],
+      "dataChanges": [],
+      "rollback": "Revert the change.",
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      }
+    },
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "python -m pytest -q tests/test_contract.py"
+        ],
+        "evidence": "The fixtures validate against the packaged schemas and match the current output shape."
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "python -m pytest -q tests/test_contract.py",
+          "./start.sh"
+        ],
+        "evidence": "A changed report and a changed receipt are both reported."
+      }
+    ]
+  }
+}

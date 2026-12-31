@@ -1,0 +1,27 @@
+{
+  "actor": {
+    "identity": null,
+    "source": "unset"
+  },
+  "generatedAt": "2026-12-31T10:59:51Z",
+  "overallStatus": "completed",
+  "planSha256": "4d259febab1584af2df022b39cacbefe1371ea173cad672c688bdfc9df8bfb75",
+  "runId": "run_fixgpu-report-seal_1a4e7a8e",
+  "schema": "cotutorial.run-receipt/v1",
+  "signature": null,
+  "signatureNote": "unsigned receipt: evidence only, never approval",
+  "steps": [
+    {
+      "actor": "machine",
+      "commands": null,
+      "id": "seal",
+      "kind": "read",
+      "message": "shell probe exited 0 (82 B stdout).",
+      "outcome": "passed",
+      "probe": "shell",
+      "probeStatus": null
+    }
+  ],
+  "tutorialId": "fixgpu-report-seal",
+  "digest": "sha256:2cee040cd8bec7deb1ac60bbc6162b36bc3b6e6e927ab07c31dff3ffa3007536"
+}
