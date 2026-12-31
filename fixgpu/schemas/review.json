@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/semcod/fixgpu/schemas/review.json",
+  "title": "fixgpu review",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "fixgpu.review/v1-draft"
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "enum": [
+              "HIGH_VRAM_OCCUPANCY",
+              "GPU_BUSY",
+              "NO_GPU_OBSERVATION"
+            ]
+          },
+          "classification": {
+            "enum": [
+              "SIGNAL_NOT_CAUSE",
+              "UNKNOWN"
+            ]
+          },
+          "source": {
+            "type": "string"
+          },
+          "local_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "classification"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "no_automatic_action": {
+      "const": true
+    },
+    "qualification": {
+      "const": "NOT_RUN"
+    },
+    "authority": {
+      "const": false
+    }
+  },
+  "required": [
+    "schema",
+    "findings",
+    "no_automatic_action",
+    "qualification",
+    "authority"
+  ],
+  "additionalProperties": false
+}

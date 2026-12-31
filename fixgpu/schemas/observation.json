@@ -1,0 +1,353 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/semcod/fixgpu/schemas/observation.json",
+  "title": "fixgpu observation",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "fixgpu.observation/v1-draft"
+    },
+    "status": {
+      "const": "OBSERVATION_ONLY"
+    },
+    "samples": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "properties": {
+          "schema": {
+            "const": "fixgpu.snapshot/v1-draft"
+          },
+          "observed_utc": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "status": {
+            "const": "OBSERVATION_ONLY"
+          },
+          "source_status": {
+            "type": "object",
+            "properties": {
+              "nvidia": {
+                "type": "string"
+              },
+              "drm": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "nvidia",
+              "drm"
+            ],
+            "additionalProperties": false
+          },
+          "devices": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "source": {
+                      "const": "nvidia-smi"
+                    },
+                    "local_id": {
+                      "type": "string"
+                    },
+                    "model": {
+                      "type": "string"
+                    },
+                    "driver": {
+                      "type": "string"
+                    },
+                    "pci_address": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "pattern": "^[0-9a-f]{4,8}:[0-9a-f]{2}:[0-9a-f]{2}\\.[0-7]$"
+                    },
+                    "vram_total_bytes": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "minimum": 0
+                    },
+                    "vram_used_bytes": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "minimum": 0
+                    },
+                    "busy_percent": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "minimum": 0
+                    },
+                    "temperature_c": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "minimum": 0
+                    },
+                    "power_w": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "minimum": 0
+                    }
+                  },
+                  "required": [
+                    "source",
+                    "local_id",
+                    "model",
+                    "driver",
+                    "pci_address",
+                    "vram_total_bytes",
+                    "vram_used_bytes",
+                    "busy_percent",
+                    "temperature_c",
+                    "power_w"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "source": {
+                      "const": "linux-drm"
+                    },
+                    "local_id": {
+                      "type": "string",
+                      "pattern": "^card[0-9]+$"
+                    },
+                    "vendor": {
+                      "type": "string"
+                    },
+                    "device": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "pci_address": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "pattern": "^[0-9a-f]{4,8}:[0-9a-f]{2}:[0-9a-f]{2}\\.[0-7]$"
+                    },
+                    "vram_total_bytes": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "minimum": 0
+                    },
+                    "vram_used_bytes": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ],
+                      "minimum": 0
+                    },
+                    "busy_percent": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "minimum": 0
+                    },
+                    "temperature_c": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "minimum": 0
+                    },
+                    "power_w": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "minimum": 0
+                    }
+                  },
+                  "required": [
+                    "source",
+                    "local_id",
+                    "vendor",
+                    "device",
+                    "pci_address",
+                    "vram_total_bytes",
+                    "vram_used_bytes",
+                    "busy_percent",
+                    "temperature_c",
+                    "power_w"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            }
+          },
+          "device_rows_may_overlap": {
+            "const": true
+          },
+          "backend_tools": {
+            "type": "object",
+            "additionalProperties": {
+              "enum": [
+                "PRESENT_NOT_VALIDATED",
+                "NOT_FOUND_ON_PATH"
+              ]
+            }
+          },
+          "render_access": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string"
+              },
+              "visible": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "read_write_permitted": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              }
+            },
+            "required": [
+              "status",
+              "visible",
+              "read_write_permitted"
+            ],
+            "additionalProperties": false
+          },
+          "cpu_psi_some_avg10": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 100
+          },
+          "authority": {
+            "const": false
+          },
+          "production_gate": {
+            "const": "HOLD"
+          },
+          "review": {
+            "type": "object",
+            "properties": {
+              "schema": {
+                "const": "fixgpu.review/v1-draft"
+              },
+              "findings": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "enum": [
+                        "HIGH_VRAM_OCCUPANCY",
+                        "GPU_BUSY",
+                        "NO_GPU_OBSERVATION"
+                      ]
+                    },
+                    "classification": {
+                      "enum": [
+                        "SIGNAL_NOT_CAUSE",
+                        "UNKNOWN"
+                      ]
+                    },
+                    "source": {
+                      "type": "string"
+                    },
+                    "local_id": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "classification"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "no_automatic_action": {
+                "const": true
+              },
+              "qualification": {
+                "const": "NOT_RUN"
+              },
+              "authority": {
+                "const": false
+              }
+            },
+            "required": [
+              "schema",
+              "findings",
+              "no_automatic_action",
+              "qualification",
+              "authority"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "schema",
+          "observed_utc",
+          "status",
+          "source_status",
+          "devices",
+          "device_rows_may_overlap",
+          "backend_tools",
+          "render_access",
+          "cpu_psi_some_avg10",
+          "authority",
+          "production_gate",
+          "review"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "execution_authority": {
+      "const": false
+    },
+    "production_gate": {
+      "const": "HOLD"
+    },
+    "causality": {
+      "const": "UNKNOWN"
+    },
+    "note": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema",
+    "status",
+    "samples",
+    "execution_authority",
+    "production_gate",
+    "causality",
+    "note"
+  ],
+  "additionalProperties": false
+}
