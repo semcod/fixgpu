@@ -1,24 +1,84 @@
-import unittest,math
-from unittest.mock import patch
-from fixgpu.api import memory_fraction,number,observation,review
-class ApiTests(unittest.TestCase):
- def test_invalid(self):
-  for x in [None,True,float('nan'),float('inf'),-1]:self.assertIsNone(number(x))
- def test_vram(self):
-  self.assertEqual(memory_fraction(90,100),.9)
-  self.assertIsNone(memory_fraction(110,100))
-  self.assertIsNone(memory_fraction(0,0))
- @patch('fixgpu.api.sysfs',return_value={'status':'UNKNOWN','devices':[]})
- @patch('fixgpu.api.nvidia',return_value={'status':'UNKNOWN','devices':[]})
- def test_unknown(self,*m):
-  r=observation();self.assertFalse(r['authority']);self.assertEqual(review(r)['findings'][0]['classification'],'UNKNOWN')
- def test_pressure_not_cause(self):
-  r=review({'devices':[{'source':'nvidia-smi','local_id':'0','vram_total_bytes':100,'vram_used_bytes':91,'busy_percent':95}]})
-  self.assertEqual(len(r['findings']),2);self.assertTrue(all(x['classification']=='SIGNAL_NOT_CAUSE' for x in r['findings']));self.assertFalse(r['authority'])
- @patch('fixgpu.api.sysfs',return_value={'status':'OBSERVED','devices':[{'card':'card1','pci_address':'0000:01:00.0','vendor':'0x10de','device':'0x2882','mem_info_vram_total':None,'mem_info_vram_used':None,'gpu_busy_percent':None}]})
- @patch('fixgpu.__main__.subprocess.run')
- @patch('fixgpu.__main__.shutil.which',return_value='/usr/bin/nvidia-smi')
- def test_overlapping_rows_share_pci_address(self,which,run,drm):
-  run.return_value.returncode=0;run.return_value.stdout='0, 00000000:01:00.0, NVIDIA RTX, 580.0, 8192, 1024, 25, 10, 55, [N/A]'
-  a,b=observation()['devices']
-  self.assertEqual(a['local_id'],'0');self.assertEqual(a['pci_address'],b['pci_address']);self.assertIsNone(a['power_w'])
+import pytest
+from jsonschema import Draft202012Validator, ValidationError
+
+from fixgpu import api, documents
+
+
+def validator(name):
+    schema = api.load_schema(name)
+    Draft202012Validator.check_schema(schema)
+    return Draft202012Validator(schema)
+
+
+@pytest.mark.parametrize("value", [None, True, "1", float("nan"), float("inf"), -1])
+def test_number_rejects(value):
+    assert api.number(value) is None
+
+
+def test_memory_fraction():
+    assert api.memory_fraction(90, 100) == 0.9
+    assert api.memory_fraction(110, 100) is None
+    assert api.memory_fraction(0, 0) is None
+
+
+def test_snapshot(machine):
+    snapshot = api.observation()
+    validator("snapshot").validate(snapshot)
+    card = snapshot["devices"][0]
+    assert card["local_id"] == "0"
+    assert card["vram_total_bytes"] == 8192 * 1024 * 1024
+    assert card["power_w"] is None
+    assert snapshot["cpu_psi_some_avg10"] == 12.5
+    assert snapshot["authority"] is False
+
+
+def test_overlapping_rows_share_pci_address(machine, monkeypatch):
+    drm = api.sysfs()["devices"][0]
+    drm["pci_address"] = "0000:01:00.0"
+    monkeypatch.setattr(api, "sysfs", lambda: {"status": "OBSERVED", "devices": [drm]})
+    first, second = api.observation()["devices"]
+    assert first["pci_address"] == second["pci_address"] == "0000:01:00.0"
+
+
+def test_review_signals(machine):
+    result = api.review(api.observation())
+    validator("review").validate(result)
+    assert [(f["code"], f["local_id"]) for f in result["findings"]] == [
+        ("HIGH_VRAM_OCCUPANCY", "card0"),
+        ("GPU_BUSY", "card0"),
+    ]
+    assert {f["classification"] for f in result["findings"]} == {"SIGNAL_NOT_CAUSE"}
+
+
+def test_no_devices(machine, monkeypatch):
+    for name in ("nvidia", "sysfs"):
+        empty = {"status": "UNKNOWN", "devices": []}
+        monkeypatch.setattr(api, name, lambda empty=empty: empty)
+    snapshot = api.observation()
+    validator("snapshot").validate(snapshot)
+    result = api.review(snapshot)
+    validator("review").validate(result)
+    assert result["findings"][0]["code"] == "NO_GPU_OBSERVATION"
+
+
+def test_schema_rejects_unknown_fields(machine):
+    snapshot = {**api.observation(), "serial": "secret"}
+    with pytest.raises(ValidationError):
+        validator("snapshot").validate(snapshot)
+
+
+def test_unknown_schema_name():
+    with pytest.raises(ValueError):
+        api.load_schema("../snapshot")
+
+
+@pytest.mark.parametrize(
+    "name, document",
+    [
+        ("snapshot", documents.Snapshot),
+        ("review", documents.Review),
+        ("observation", documents.Observation),
+    ],
+)
+def test_types_match_schemas(name, document):
+    assert set(api.load_schema(name)["properties"]) == set(document.__annotations__)

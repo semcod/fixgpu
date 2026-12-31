@@ -19,8 +19,10 @@ dependencies, puts no load on the GPU and changes no settings.
 
 ## Install
 
+fixgpu is not on PyPI yet. Install it from GitHub:
+
 ```bash
-pip install fixgpu
+pip install git+https://github.com/semcod/fixgpu
 ```
 
 ## Command line
@@ -47,6 +49,18 @@ print(review(snapshot)["findings"])
 - Findings are signals, not proof of a cause.
 - A tool on `PATH` or an accessible render node does not prove that GPU
   inference works.
+
+## Report format
+
+`load_schema` returns the JSON Schema of the `snapshot`, `review` or
+`observation` document (the last one is the file the command line writes).
+`fixgpu.documents` has the matching Python types.
+
+```python
+from fixgpu.api import load_schema
+
+schema = load_schema("observation")
+```
 
 ## Privacy
 

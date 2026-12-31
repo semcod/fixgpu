@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+### Added
+- JSON Schemas for all report documents, `fixgpu.api.load_schema` and typed structures in `fixgpu.documents`.
+
+### Changed
+- Collectors moved to `fixgpu.collectors` and the command line to `fixgpu.cli`. `fixgpu.api` and the report format are unchanged.
+- README installs from GitHub until the package is on PyPI.
+- `goal` and `costs` are no longer development dependencies.
+
 ## [0.2.3] - 2026-12-31
 
 ### Docs

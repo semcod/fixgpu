@@ -18,9 +18,11 @@ classifiers = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=7",
-    "goal>=2.1.0; python_version >= '3.12'",
-    "costs>=0.1.53; python_version >= '3.9'",
+# goal and costs are release tools; they are installed outside this project.
+dev = [
+    "jsonschema>=4.18",
+    "pytest>=7",
+    "ruff>=0.6",
 ]
 
 [project.urls]
@@ -30,7 +32,18 @@ Repository = "https://github.com/semcod/fixgpu"
 fixgpu = "fixgpu.__main__:main"
 
 [tool.setuptools]
-packages = ["fixgpu"]
+packages = ["fixgpu", "fixgpu.collectors"]
+
+[tool.setuptools.package-data]
+fixgpu = ["schemas/*.json"]
+
+[tool.ruff]
+target-version = "py39"
+
+[tool.ruff.lint]
+extend-select = ["I", "B"]
+# Optional[...] stays readable by typing.get_type_hints on Python 3.9.
+ignore = ["FA100"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
