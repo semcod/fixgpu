@@ -1,0 +1,95 @@
+{
+  "schema": "fixgpu.observation/v1-draft",
+  "status": "OBSERVATION_ONLY",
+  "samples": [
+    {
+      "schema": "fixgpu.snapshot/v1-draft",
+      "observed_utc": "2026-12-31T12:00:00+00:00",
+      "status": "OBSERVATION_ONLY",
+      "source_status": {
+        "nvidia": "OBSERVED",
+        "drm": "OBSERVED"
+      },
+      "devices": [
+        {
+          "source": "nvidia-smi",
+          "local_id": "0",
+          "pci_address": "0000:01:00.0",
+          "model": "NVIDIA RTX",
+          "driver": "580.0",
+          "vram_total_bytes": 8589934592,
+          "vram_used_bytes": 1073741824,
+          "busy_percent": 25.0,
+          "temperature_c": 55.0,
+          "power_w": null
+        },
+        {
+          "source": "linux-drm",
+          "local_id": "card0",
+          "pci_address": "0000:0a:00.0",
+          "vendor": "0x1002",
+          "device": "0x73bf",
+          "vram_total_bytes": 1000,
+          "vram_used_bytes": 950,
+          "busy_percent": 95,
+          "temperature_c": null,
+          "power_w": null
+        },
+        {
+          "source": "linux-drm",
+          "local_id": "card1",
+          "pci_address": "0000:00:02.0",
+          "vendor": "0x8086",
+          "device": "0x4680",
+          "vram_total_bytes": null,
+          "vram_used_bytes": null,
+          "busy_percent": null,
+          "temperature_c": null,
+          "power_w": null
+        }
+      ],
+      "device_rows_may_overlap": true,
+      "backend_tools": {
+        "nvidia-smi": "PRESENT_NOT_VALIDATED",
+        "rocminfo": "NOT_FOUND_ON_PATH",
+        "rocm-smi": "NOT_FOUND_ON_PATH",
+        "amd-smi": "NOT_FOUND_ON_PATH",
+        "vulkaninfo": "NOT_FOUND_ON_PATH",
+        "vainfo": "NOT_FOUND_ON_PATH",
+        "clinfo": "NOT_FOUND_ON_PATH"
+      },
+      "render_access": {
+        "visible": 1,
+        "read_write_permitted": 1,
+        "status": "OBSERVED"
+      },
+      "cpu_psi_some_avg10": 12.5,
+      "authority": false,
+      "production_gate": "HOLD",
+      "review": {
+        "schema": "fixgpu.review/v1-draft",
+        "findings": [
+          {
+            "code": "HIGH_VRAM_OCCUPANCY",
+            "source": "linux-drm",
+            "local_id": "card0",
+            "classification": "SIGNAL_NOT_CAUSE"
+          },
+          {
+            "code": "GPU_BUSY",
+            "source": "linux-drm",
+            "local_id": "card0",
+            "classification": "SIGNAL_NOT_CAUSE"
+          }
+        ],
+        "no_automatic_action": true,
+        "qualification": "NOT_RUN",
+        "authority": false
+      }
+    }
+  ],
+  "execution_authority": false,
+  "production_gate": "HOLD",
+  "causality": "UNKNOWN",
+  "note": "No GPU load or changes introduced. Values are observations, not proof of speedup or compatibility."
+}
