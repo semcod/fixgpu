@@ -72,6 +72,13 @@ credentials.
 packs the report with a receipt into a local ZIP. Nothing is sent. The receipt
 includes your signing key ID.
 
+A second receipt seals the SHA-256 of the report. Check that the two still
+belong together:
+
+```sh
+python -m fixgpu.receipt check gpu-report.json seal-receipt.json
+```
+
 ## Status
 
 Alpha; schemas are drafts. Only NVIDIA on Linux has been run on real hardware.
