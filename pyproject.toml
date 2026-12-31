@@ -45,7 +45,13 @@ extend-select = ["I", "B"]
 # Optional[...] stays readable by typing.get_type_hints on Python 3.9.
 ignore = ["FA100"]
 
+[tool.wellmanifest]
+standard = "0.20.190"
+revision = "adad41a1600bc09af252a1f341e2c02de89da37f"
+gate = "project/governance-check.sh"
+
 [tool.pytest.ini_options]
+addopts = "-p wellmanifest_governance"
 testpaths = ["tests"]
 pythonpath = ["."]
 
