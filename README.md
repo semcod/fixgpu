@@ -19,10 +19,8 @@ dependencies, puts no load on the GPU and changes no settings.
 
 ## Install
 
-fixgpu is not on PyPI yet. Install it from GitHub:
-
 ```bash
-pip install git+https://github.com/semcod/fixgpu
+pip install fixgpu
 ```
 
 ## Command line

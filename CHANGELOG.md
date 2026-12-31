@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Docs
+- README installs from PyPI.
+
 ## [0.3.0] - 2026-12-31
 
 ### Added
