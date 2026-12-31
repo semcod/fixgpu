@@ -17,3 +17,18 @@ receipt.json
 receipt-verify.json
 run-status.json
 return-*.zip
+
+# Repository-local worktrees and operational state
+/.subactor/leases/
+/.subactor/sessions/
+/.subactor/recovery/
+/.subactor/receipts/
+/.subactor/cache/
+/.subactor/snapshots/
+*.egg
+
+# Explicit first-bootstrap payload leaves
+!/.subactor/
+/.subactor/*
+!/.subactor/.gitignore
+!/.subactor/manifest.json
