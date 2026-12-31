@@ -1,0 +1,81 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-005",
+  "summary": "Release fixgpu 0.3.0",
+  "workstream": "integration",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P2",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-005/**",
+    "VERSION",
+    "pyproject.toml",
+    "uv.lock",
+    "fixgpu/__init__.py",
+    "CHANGELOG.md",
+    "README.md"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "targetBranch": "main",
+    "acceptedBaseSha": "f1f94e7bbf8f751cdd137016640422a9835706b4",
+    "outcome": "The release metadata names fixgpu 0.3.0, so goal -a on merged main releases the schemas and the new module layout.",
+    "nonGoals": [
+      "No behavior or dependency change.",
+      "No upload before the merge."
+    ],
+    "complexity": "M",
+    "estimatedMinutes": 15,
+    "budgets": {
+      "maxImplementationFiles": 6,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "runtimeDependencies": [],
+    "architecture": {
+      "status": "accepted",
+      "decision": "Change only the version in its projections and date the changelog section. The minor version rises because load_schema and the JSON Schemas are new.",
+      "components": [
+        {
+          "name": "release-projections",
+          "paths": [
+            "VERSION",
+            "pyproject.toml",
+            "uv.lock",
+            "fixgpu/__init__.py",
+            "CHANGELOG.md",
+            "README.md"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "rollback": "Publish a later release; published files are never overwritten.",
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      }
+    },
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "uv lock --check",
+          "python -m pytest -q"
+        ],
+        "evidence": "The lock matches the metadata and the tests pass."
+      }
+    ]
+  }
+}
