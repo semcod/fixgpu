@@ -1,0 +1,70 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-003",
+  "summary": "Test every supported Python version",
+  "workstream": "infrastructure",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P2",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-003/**",
+    ".github/workflows/tests.yml"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "targetBranch": "main",
+    "acceptedBaseSha": "bb2afeb3b7c3a15a48fa45974ef6a22b2c42735e",
+    "outcome": "Every pull request and push to main tests the installed fixgpu package on Python 3.9 to 3.14 and lints it.",
+    "complexity": "XS",
+    "estimatedMinutes": 10,
+    "budgets": {
+      "maxImplementationFiles": 1,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "runtimeDependencies": [],
+    "nonGoals": [
+      "Making the new checks required or changing the local OneDev gate."
+    ],
+    "architecture": {
+      "status": "accepted",
+      "decision": "Use a GitHub Actions matrix, because the local OneDev gate runs one Python version. Actions are pinned to the commits that the governance workflow uses.",
+      "components": [
+        {
+          "name": "test-workflow",
+          "paths": [
+            ".github/workflows/tests.yml"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "rollback": "Delete the workflow.",
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      }
+    },
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "./project/governance-check.sh --base origin/main",
+          "python -m pytest -q"
+        ],
+        "evidence": "The Tests workflow passes for all six versions on the pull request."
+      }
+    ]
+  }
+}
