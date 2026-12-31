@@ -1,0 +1,12 @@
+{
+  "schema": "fixgpu.review/v1-draft",
+  "findings": [
+    {
+      "code": "NO_GPU_OBSERVATION",
+      "classification": "UNKNOWN"
+    }
+  ],
+  "no_automatic_action": true,
+  "qualification": "NOT_RUN",
+  "authority": false
+}

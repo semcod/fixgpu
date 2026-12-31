@@ -1,0 +1,32 @@
+{
+  "schema": "fixgpu.review/v1-draft",
+  "findings": [
+    {
+      "code": "HIGH_VRAM_OCCUPANCY",
+      "source": "nvidia-smi",
+      "local_id": "0",
+      "classification": "SIGNAL_NOT_CAUSE"
+    },
+    {
+      "code": "GPU_BUSY",
+      "source": "nvidia-smi",
+      "local_id": "0",
+      "classification": "SIGNAL_NOT_CAUSE"
+    },
+    {
+      "code": "HIGH_VRAM_OCCUPANCY",
+      "source": "linux-drm",
+      "local_id": "card0",
+      "classification": "SIGNAL_NOT_CAUSE"
+    },
+    {
+      "code": "GPU_BUSY",
+      "source": "linux-drm",
+      "local_id": "card0",
+      "classification": "SIGNAL_NOT_CAUSE"
+    }
+  ],
+  "no_automatic_action": true,
+  "qualification": "NOT_RUN",
+  "authority": false
+}
