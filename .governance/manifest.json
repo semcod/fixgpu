@@ -128,7 +128,10 @@
           "events/**",
           "error/**",
           "models/**",
-          "proto/**"
+          "proto/**",
+          "CHANGELOG.md",
+          "README.md",
+          "fixgpu/__init__.py"
         ]
       },
       "interfaces": {
