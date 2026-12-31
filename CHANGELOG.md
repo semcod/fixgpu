@@ -18,7 +18,6 @@
 ### Other
 - Update .env.example
 - Update .gitignore
-- Update .subactor-goal.log
 - Update LICENSE
 - Update VERSION
 - Update cotutorial.json
